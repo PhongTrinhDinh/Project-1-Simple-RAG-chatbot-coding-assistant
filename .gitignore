@@ -1,0 +1,46 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs and local files
+*.log
+*.sqlite3
+*.db
+
+# Model and data artifacts
+data/
+models/
+*.ckpt
+*.pth
+*.pt
+*.bin
+*.faiss
+*.sqlite
+*.pkl
+
+# Environment files
+*.env
