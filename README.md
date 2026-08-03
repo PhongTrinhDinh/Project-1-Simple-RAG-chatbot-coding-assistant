@@ -12,6 +12,7 @@ Hệ thống trợ lý ảo thông minh được thiết kế để hỗ trợ n
 5. [Hướng dẫn cài đặt](#-hướng-dẫn-cài-đặt)
 6. [Cách chạy dự án](#-cách-chạy-dự-án)
 7. [Hướng dẫn sử dụng](#-hướng-dẫn-sử-dụng)
+8. [Kịch bản kiểm thử và Đánh giá](#-kịch-bản-kiểm-thử-và-đánh-giá)
 
 ---
 
@@ -134,3 +135,20 @@ Sau khi chạy thành công:
 2.  **Đặt câu hỏi:** Nhập câu hỏi của bạn vào ô chat ở giao diện Streamlit (ví dụ: "Cách định nghĩa một function trong Python?").
 3.  **Xem kết quả:** Hệ thống sẽ hiển thị câu trả lời kèm theo các **Nguồn trích dẫn** (bấm vào "Xem nguồn" để biết thông tin chi tiết từ trang nào của tài liệu).
 4.  **Quản lý:** Bạn có thể nhấn "Xóa lịch sử hội thoại" ở sidebar để bắt đầu một phiên thảo luận mới.
+
+---
+
+## 🧪 Kịch bản kiểm thử và Đánh giá
+
+### 1. Kịch bản kiểm thử (Test Scenarios)
+Dự án được xây dựng với các kịch bản kiểm thử tự động (Unit Tests) sử dụng thư viện `pytest`:
+*   **Kiểm thử API Chat (`test_chat_api.py`):** Kiểm tra tính năng tạo phản hồi dựa trên dữ liệu mẫu được đưa vào Vector Store. Đảm bảo hệ thống trả lời đúng ngữ cảnh, có sinh ra thông tin chính xác từ dữ liệu truyền vào và có đính kèm nguồn trích dẫn hợp lệ.
+*   **Kiểm thử Data Pipeline (`test_data_pipeline.py`):** Kiểm tra quá trình thu thập và tiền xử lý dữ liệu (ingestion). Đảm bảo pipeline có thể thu thập nội dung (ví dụ từ URL), phân mảnh văn bản (chunking) chính xác và trích xuất đúng các metadata như nguồn gốc (source) và trích dẫn (citation).
+*   **Kiểm thử Admin API (`test_admin_api.py`):** Xác minh các endpoint quản trị hoạt động bình thường (ví dụ: lấy thống kê hệ thống, kiểm tra cơ sở dữ liệu).
+
+### 2. Đánh giá chất lượng hệ thống RAG (Evaluation)
+Hệ thống chatbot RAG được đánh giá dựa trên các tiêu chí cốt lõi (RAG Metrics) và trải nghiệm thực tế:
+*   **Độ chính xác truy xuất (Context Precision & Recall):** Khả năng hệ thống tìm ra chính xác các đoạn văn bản (chunks) chứa câu trả lời cho câu hỏi. Việc áp dụng mô hình nhúng `all-MiniLM-L6-v2` kết hợp `FlashRank` giúp cải thiện đáng kể độ chính xác và tự động đưa các kết quả liên quan nhất lên đầu.
+*   **Mức độ trung thành (Faithfulness):** Đánh giá việc sinh văn bản của LLM (`Google Gemini 3 Flash`). Đảm bảo câu trả lời sinh ra hoàn toàn dựa trên ngữ cảnh cung cấp từ tài liệu đã nạp, giảm thiểu tối đa hiện tượng ảo giác (hallucination) thường gặp ở các LLM thông thường.
+*   **Tính liên quan của câu trả lời (Answer Relevance):** Đảm bảo câu trả lời đi trực tiếp vào trọng tâm câu hỏi của người dùng, không bị lan man hay cung cấp các thông tin không cần thiết.
+*   **Thời gian phản hồi (Latency):** Đánh giá tốc độ truy xuất từ ChromaDB và tốc độ suy luận của mô hình LLM. Giao diện dạng Streaming Chat giúp tăng trải nghiệm người dùng với độ trễ từ lúc đặt câu hỏi đến khi xuất hiện ký tự đầu tiên là cực kỳ thấp.
